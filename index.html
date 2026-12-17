@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyBudget — Family Budget & Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <div id="appShell" class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="logo">M</div>
+          <div>
+            <strong>MyBudget</strong>
+            <small>Synced Family Wallet</small>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="nav" id="sidebarNav" aria-label="Main navigation"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-pill" id="syncStatusPill">
+          <span class="dot"></span>
+          <span id="syncStatusText">Local only</span>
+        </div>
+        <div class="mode-pill" id="modeStatusPill">
+          <span class="dot"></span>
+          <span id="modeStatusText">Child Mode</span>
+        </div>
+        <button id="switchModeBtn" class="btn btn-secondary btn-full">
+          <i data-lucide="shield"></i>
+          <span id="switchModeLabel">Switch to Parent</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h1 id="pageTitle">Overview</h1>
+            <p id="pageSubtitle" class="topbar-sub">Track your wallet and daily spending</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="quickSyncBtn" class="btn btn-secondary" title="Sync now">
+            <i data-lucide="refresh-cw"></i>
+            <span>Sync</span>
+          </button>
+          <button id="quickAddExpenseBtn" class="btn btn-primary">
+            <i data-lucide="plus"></i>
+            <span>Add expense</span>
+          </button>
+          <button id="quickExportCsvBtn" class="btn btn-secondary">
+            <i data-lucide="download"></i>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area" id="contentArea"></main>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Dialog</h3>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
